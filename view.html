@@ -42,7 +42,7 @@ label{font-size:13px;color:#456}.row{display:flex;gap:6px}.row>*{flex:1}
 Array.prototype.toString=function(){return this.join('')};
 const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* ===== إعدادات وضع العرض فقط: غيّر المستودع هنا (أو مرّره في اللينك ?repo=user/repo) ===== */
-const RO=(()=>{const q=new URLSearchParams(location.search);return{repo:q.get('repo')||'mohelg2000-eng/rta-tantabh',branch:q.get('branch')||'main'}})();
+const RO=(()=>{const q=new URLSearchParams(location.search);return{repo:q.get('repo')||'mohelg2000-eng/rta-tantafull',branch:q.get('branch')||'main'}})();
 const SECRET='mohamed elgamal',MGR='مهندس بحري/ محمد الجمل',NAV='ا/ اكرام ابو الخير',OFC={'5':'ا/ محمود سحلول','6':'ا/ محمد الشافعى','7':'ا/ عماد حمدى'};
 const ofcOf=L=>{const s=[...new Set((L||[]).map(u=>String(u.gov||'').trim()))];return s.length==1&&OFC[s[0]]?OFC[s[0]]:''};
 const sgList=L=>{const a=[['مدير منطقة طنطا',MGR],['مسؤول الملاحة بالمنطقة',NAV]],o=ofcOf(L);if(o)a.push(['مسؤول المكتب',o]);return a};
