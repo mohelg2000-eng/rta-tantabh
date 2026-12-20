@@ -328,7 +328,7 @@ const pbk=async(p,s)=>{const k=await crypto.subtle.importKey('raw',new TextEncod
 const hb=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
 async function vFull(){const n=(DB.rqq||[]).length;if(!confirm('خروج كامل: سيتم تسجيل الخروج ومسح كل البيانات المحفوظة على هذا الجهاز، وستحتاج إنترنت وكلمة السر للدخول مجدداً.'+(n?'\n\nتنبيه: لديك '+n+' طلب تعديل لم يُرسل بعد وسيُحذف.':'')+'\n\nمتأكد؟'))return;await vRel();try{localStorage.clear();sessionStorage.clear()}catch(e){}const q=new URLSearchParams(location.search);q.set('reset','1');location.href=location.pathname+'?'+q}
 const vClear=k=>{['vs','vn','vg','vw','vsid','vp','vk'].forEach(x=>localStorage.removeItem(x));if(k)localStorage.setItem('vkick','1')};
-const vKickMsg=()=>{try{if(localStorage.getItem('vkick')){localStorage.removeItem('vkick');return'<div style="color:#b00;margin:6px 0">تم إنهاء جلستك لأن الحساب فُتح على جهاز آخر (أو أنهت الإدارة الجلسة). سجّل الدخول من جديد.</div>'}}catch(e){}return''};
+const vKickMsg=()=>{try{if(localStorage.getItem('vkick')){localStorage.removeItem('vkick');return'<div style="color:#b00;margin:6px 0">تم انتهاء جلستك سجل الدخول من جديد.</div>'}}catch(e){}return''};
 const vNewSid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
 const vSL={s:'?',e:''};
 async function vPostTo(u,o){const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}),tx=await r.text();let j=null;try{j=JSON.parse(tx)}catch(e){}return{j,tx}}
